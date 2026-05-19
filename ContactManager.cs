@@ -10,8 +10,11 @@ public class ContactManager : IContactManager
     {
         string contactFolder = Path.Combine(DesktopPath, "Contact Folder");
         ContactFolder = contactFolder;
-        // Place Contact.txt inside the current project root directory
-        ContactFile = Path.Combine(Directory.GetCurrentDirectory(), "Contact.txt");
+        if (!Directory.Exists(ContactFolder))
+        {
+            Directory.CreateDirectory(ContactFolder);
+        }
+        ContactFile = Path.Combine(ContactFolder, "Contact.txt");
     }
 
 // To format the contact details
@@ -24,12 +27,17 @@ public class ContactManager : IContactManager
     private Contact? ParseContact(string line)
     {
         if (string.IsNullOrWhiteSpace(line)) return null;
+        // We split the line using | symbol to get the contact details
         var parts = line.Split('|');
-        if (parts.Length < 5) return null;
+        if (parts.Length < 5) return null; // If the line is not in the correct format, return null
 
+        // We check if the ID is in the correct format
         if (!int.TryParse(parts[0], out int id)) return null;
+
+        // We check if the phone number is in the correct format
         if (!long.TryParse(parts[2], out long phoneNo)) return null;
 
+        // We create a new contact
         return new Contact
         {
             Id = id,
