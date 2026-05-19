@@ -4,12 +4,12 @@ public interface IContactManager
 {
     string DesktopPath { get; set; }
     string ContactFolder { get; set; }
-    List<ContactDetails> GetAllContacts();
+    List<Contact> GetAllContacts();
     int GetNextId();
-    void CreateContact(ContactDetails contactDetails);
-    void UpdateContact(int id, ContactDetails updatedDetails);
+    void CreateContact(Contact contactDetails);
+    void UpdateContact(int id, Contact updatedDetails);
     void DeleteContact(int id);
     void ViewContactById(int id);
     void SearchContactsByName(string name);
-    void AddBulkContacts(List<ContactDetails> contacts);
+    void AddBulkContacts(List<Contact> contacts);
 }

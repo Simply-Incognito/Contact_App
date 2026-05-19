@@ -15,13 +15,13 @@ public class ContactManager : IContactManager
     }
 
 // To format the contact details
-    private string FormatContact(ContactDetails c)
+    private string FormatContact(Contact c)
     {
         return $"{c.Id}|{c.Name}|{c.PhoneNo}|{c.Email}|{c.Address}";
     }
 
 // To parse or read the contact details
-    private ContactDetails? ParseContact(string line)
+    private Contact? ParseContact(string line)
     {
         if (string.IsNullOrWhiteSpace(line)) return null;
         var parts = line.Split('|');
@@ -30,7 +30,7 @@ public class ContactManager : IContactManager
         if (!int.TryParse(parts[0], out int id)) return null;
         if (!long.TryParse(parts[2], out long phoneNo)) return null;
 
-        return new ContactDetails
+        return new Contact
         {
             Id = id,
             Name = parts[1],
@@ -41,9 +41,9 @@ public class ContactManager : IContactManager
     }
 
     // Method that gets all contacts from the file
-    public List<ContactDetails> GetAllContacts()
+    public List<Contact> GetAllContacts()
     {
-        var contacts = new List<ContactDetails>();
+        var contacts = new List<Contact>();
         if (!File.Exists(ContactFile))
         {
             return contacts;
@@ -70,20 +70,20 @@ public class ContactManager : IContactManager
     }
 
     // Method that creates a contact
-    public void CreateContact(ContactDetails contactDetails)
+    public void CreateContact(Contact Contact)
     {
-        if (contactDetails.Id == 0)
+        if (Contact.Id == 0)
         {
-            contactDetails.Id = GetNextId();
+            Contact.Id = GetNextId();
         }
 
-        string line = FormatContact(contactDetails);
+        string line = FormatContact(Contact);
         File.AppendAllText(ContactFile, line + Environment.NewLine);
         Console.WriteLine($"Contact saved successfully to {ContactFile}");
     }
 
     // Method that updates a contact
-    public void UpdateContact(int id, ContactDetails updatedDetails)
+    public void UpdateContact(int id, Contact updatedDetails)
     {
         var contacts = GetAllContacts();
         var index = contacts.FindIndex(c => c.Id == id);
@@ -123,7 +123,7 @@ public class ContactManager : IContactManager
     public void ViewContactById(int id)
     {
         var contacts = GetAllContacts();
-        var contact = contacts.Find(c => c.Id == id); // Utilizing List.Find
+        var contact = contacts.Find(c => c.Id == id);
 
         if (contact != null)
         {
@@ -137,7 +137,7 @@ public class ContactManager : IContactManager
         }
     }
 
-    // Method to search contacts by name using LINQ
+    // Method to search contacts
     public void SearchContactsByName(string name)
     {
         var contacts = GetAllContacts();
@@ -158,14 +158,14 @@ public class ContactManager : IContactManager
     }
 
     // Method to add bulk contacts
-    public void AddBulkContacts(List<ContactDetails> contacts)
+    public void AddBulkContacts(List<Contact> contacts)
     {
         int startingId = GetNextId();
         var lines = new List<string>();
-        foreach (var contactDetails in contacts)
+        foreach (var contact in contacts)
         {
-            contactDetails.Id = startingId++;
-            lines.Add(FormatContact(contactDetails));
+            contact.Id = startingId++;
+            lines.Add(FormatContact(contact));
         }
         File.AppendAllLines(ContactFile, lines);
         Console.WriteLine($"{contacts.Count} contacts added in bulk.");

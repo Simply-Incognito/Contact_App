@@ -57,7 +57,7 @@ public class Menu
     // Create Contact
     private void CreateContact()
     {
-        ContactDetails contactDetails = new();
+        Contact contactDetails = new();
         Console.WriteLine("\n--- Create New Contact ---");
 
         Console.Write("Contact name: ");
@@ -158,7 +158,7 @@ public class Menu
             return;
         }
 
-        ContactDetails updatedDetails = new();
+        Contact updatedDetails = new();
         Console.WriteLine($"Editing details for {existing.Name}:");
 
         Console.Write("New Name (leave blank to keep current name): ");
@@ -219,11 +219,11 @@ public class Menu
             return;
         }
 
-        var bulkList = new List<ContactDetails>();
+        var bulkList = new List<Contact>();
         for (int i = 0; i < count; i++)
         {
             Console.WriteLine($"\nContact #{i + 1}:");
-            ContactDetails contactDetails = new();
+            Contact contactDetails = new();
             Console.Write("Name: ");
             contactDetails.Name = Console.ReadLine() ?? string.Empty;
             Console.Write("Email: ");
